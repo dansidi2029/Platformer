@@ -7,7 +7,7 @@ import pygame
 from stuff.player import Player
 import Settings
 import random
-
+from stuff.ground import Tilemap
 pygame.init()
 
 screen_dimeninstions= Settings.SCREEN_WIDTH, Settings.SCREEN_HEIGHT
@@ -27,11 +27,13 @@ class Cloud(pygame.sprite.Sprite):
 for i in range(10):
     x = random.randint(0, 800)
     y = 50
-    # TODO attach coordinates and image in for loop
     clouds.add(Cloud(x, y))
+ground = pygame.sprite.Group()
+ground.add(Tilemap())
+
 clock = pygame.time.Clock()
 
-all_sprites.add(Dude, clouds)
+all_sprites.add(Dude, clouds, ground)
 running = True
 while running:
     # check for user input events (keyboard, mouse, controller keys pressed)
@@ -40,9 +42,13 @@ while running:
             running = False
 
         if event.type == pygame.K_w:
-            # do something
-            break
-
+            Dude.move_up()
+        if event.type == pygame.K_a:
+            Dude.move_left
+        if event.type == pygame.K_s:
+            Dude.move_down
+        if event.type == pygame.K_d:
+            Dude.move_right
     # fill the screen window with a green color
     screen.fill((173,216,230))
     #Dude.update()
