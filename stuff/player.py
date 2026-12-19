@@ -10,17 +10,38 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.transform.scale(self.image, (100, 75))
         self.rect = self.image.get_rect()
         self.rect.center = SCREEN_WIDTH//2, SCREEN_HEIGHT//2
+        self.velocity_y = 0
+        self.gravity = 0.8
+        self.jump = -100
+        self.on_ground = False
+
+
+    def update(self):
+        self.velocity_y += self.gravity
+        self.rect.y += self.velocity_y
+
+        keys = pygame.key.get_pressed()
+        
+        if keys[pygame.K_w] or keys[pygame.K_UP]:
+            self.move_up()
+        if keys[pygame.K_a] or keys[pygame.K_LEFT]:
+            self.move_left()
+        if keys[pygame.K_s] or keys[pygame.K_DOWN]:
+            self.move_down()
+        if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
+            self.move_right()
 
     def move_up(self):
-        self.rect.y += 5
-        self.image = self.rect
-        # TODO: move Player's image after moving the hitbox
-
+        if self.on_ground:
+            self.velocity_y = self.jump
+            self.on_ground = False
     def move_down(self):
-        self.rect.y -= 5
-        
+        self.rect.y += 1
     def move_left(self):
-        self.rect.x -= 5
+        self.rect.x -= 1
 
     def move_right(self):
-        self.rect.x += 5
+        self.rect.x += 1
+
+    def draw(self, screen):
+        screen.blit(self.image, self.rect)
